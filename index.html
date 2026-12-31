@@ -219,7 +219,7 @@
     </a>
   </nav>
 
-  <a class="save" id="saveContact" href="data:application/octet-stream;base64,QkVHSU46VkNBUkQNClZFUlNJT046My4wDQpGTjpDaGVmIEhhbWlkDQpOOkhhbWlkO0NoZWY7OzsNClRFTDtUWVBFPUNFTEw6Kzk2NjUwMjAzMTk5Mw0KVVJMO1RZUEU9VGlrVG9rOmh0dHBzOi8vd3d3LnRpa3Rvay5jb20vQGhhbWlkczE5OTQNClVSTDtUWVBFPUZhY2Vib29rOmh0dHBzOi8vZmFjZWJvb2suY29tL2hhbWlkLmFsYnVraGFyeQ0KVVJMO1RZUEU9U25hcGNoYXQ6aHR0cHM6Ly93d3cuc25hcGNoYXQuY29tL2FkZC9oYW1pZC5zMTk5ND9zaGFyZV9pZD1YN3VKUWY2VUpkNCZsb2NhbGU9YXItQUUNCkVORDpWQ0FSRA0K"
+    <a class="save" id="saveContact" href="contact.vcf"
      data-label-en="Save Chef Hamid to your contacts" data-label-ar="حفظ Chef Hamid في جهات اتصال الجوال"
      aria-label="Save Chef Hamid to your contacts">
     <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="8" r="3.6"/><path d="M3.5 20c.8-3.4 3.4-5 6.5-5 1.7 0 3.2.5 4.4 1.4"/><path d="M18.5 14.5v6M15.5 17.5h6"/></svg>
@@ -232,19 +232,9 @@
   // prefilled, instead of silently downloading a file.
   //  - Android: intent URI opens Contacts' insert screen (name/phone extras),
   //    falling back to the .vcf download if no contacts app handles it.
-  //  - iPhone/iPad: a data: vCard opens the "Add Contact" sheet directly,
-  //    regardless of how the server labels the .vcf file.
   //  - Everything else (desktop, no JS): the plain .vcf link.
   (function () {
     var link = document.getElementById('saveContact');
-    var vcard = [
-      'BEGIN:VCARD', 'VERSION:3.0', 'FN:Chef Hamid', 'N:Hamid;Chef;;;',
-      'TEL;TYPE=CELL:+966502031993',
-      'URL;TYPE=TikTok:https://www.tiktok.com/@hamids1994',
-      'URL;TYPE=Facebook:https://facebook.com/hamid.albukhary',
-      'URL;TYPE=Snapchat:https://www.snapchat.com/add/hamid.s1994?share_id=X7uJQf6UJd4&locale=ar-AE',
-      'END:VCARD'
-    ].join('\r\n');
     link.addEventListener('click', function (e) {
       var ua = navigator.userAgent;
       if (/Android/i.test(ua)) {
@@ -255,11 +245,12 @@
           'type=vnd.android.cursor.dir/contact;' +
           'S.name=' + encodeURIComponent('Chef Hamid') + ';' +
           'S.phone=' + encodeURIComponent('+966502031993') + ';' +
+          'i.phone_type=2;' +
           'S.browser_fallback_url=' + encodeURIComponent(fallback) + ';end';
       } else if (/iPhone|iPad|iPod/i.test(ua)) {
         e.preventDefault();
         window.location.href =
-          'data:text/vcard;charset=utf-8,' + encodeURIComponent(vcard);
+        'contact.vcf';
       }
       // Desktop and others: follow the .vcf link as-is.
     });
